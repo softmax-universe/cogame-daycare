@@ -84,7 +84,7 @@ block:
   let gameEnv = manifest["game"]["runnable"]["env"]
   doAssert gameEnv{"COWORLD_LLM_ENABLED"}.getStr() == "true",
     "game.runnable.env must explicitly set COWORLD_LLM_ENABLED=true for server-side inference"
-  doAssert gameEnv{"COWORLD_LLM_MODEL"}.getStr() == "anthropic/claude-haiku-4.5",
+  doAssert gameEnv{"COWORLD_LLM_MODEL"}.getStr() == "anthropic/claude-haiku-5.5",
     "game.runnable.env must explicitly set default COWORLD_LLM_MODEL"
 
   doAssert manifest["player"].len == 2, $manifest["player"].len
@@ -94,7 +94,7 @@ block:
   doAssert first["run"][0].getStr() == "/bin/daycare-player"
   doAssert first["env"]{"COWORLD_LLM_ENABLED"}.getStr() == "true",
     "native model player must explicitly set COWORLD_LLM_ENABLED=true"
-  doAssert first["env"]{"COWORLD_LLM_MODEL"}.getStr() == "anthropic/claude-haiku-4.5",
+  doAssert first["env"]{"COWORLD_LLM_MODEL"}.getStr() == "anthropic/claude-haiku-5.5",
     "native model player must explicitly set default COWORLD_LLM_MODEL"
   doAssert first["env"]{"PLAYER_SCRIPTED"}.isNil,
     "native model player must not set PLAYER_SCRIPTED"
